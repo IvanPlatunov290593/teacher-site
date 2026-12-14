@@ -14,3 +14,26 @@ h1, h2, h3 {
 .price {
     font-weight: bold;
 }
+
+.cta-button {
+    display: inline-block;
+    background-color: #010c9f;   /* тот же синий, что у заголовков */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 14px 28px;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #000870;   /* чуть темнее */
+}
+
+@media (max-width: 600px) {
+    .cta-button {
+        display: block;
+        text-align: center;
+    }
+}
