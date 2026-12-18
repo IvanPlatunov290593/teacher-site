@@ -15,6 +15,25 @@ h1, h2, h3 {
     font-weight: bold;
 }
 
+.certificate {
+    margin: 20px 0;
+}
+
+.certificate img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.certificate figcaption {
+    font-size: 14px;
+    color: #666666;
+    margin-top: 8px;
+}
+
 .cta-button {
     display: inline-block;
     background-color: #010c9f;   /* тот же синий, что у заголовков */
