@@ -1,58 +1,332 @@
+/* ===== Палитра: все цвета задаются здесь один раз ===== */
+:root {
+    --bg: #FBF3EE;          /* кремовый фон */
+    --accent: #8B1E2B;      /* бордовый акцент */
+    --accent-dark: #6E1621; /* бордовый при наведении */
+    --card: #FFFFFF;        /* белые карточки */
+    --card-alt: #F3E6DE;    /* светло-бежевые карточки и фон секций */
+    --text: #2A2A2A;        /* основной текст */
+    --text-muted: #6B5E58;  /* второстепенный текст (подписи) */
+
+    --radius: 16px;
+    --shadow: 0 4px 16px rgba(139, 30, 43, 0.06);
+}
+
+/* ===== Основа ===== */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f7fa;
-    color: #333333;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 20px;
+    margin: 0;
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 17px;
     line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
 }
+
 h1, h2, h3 {
-    color: #010c9f;
+    line-height: 1.2;
+    margin: 0 0 16px;
 }
 
-.price {
-    font-weight: bold;
+h2 {
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 800;
 }
 
+h3 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+p {
+    margin: 0 0 16px;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* ===== Секции и контейнер ===== */
+section {
+    padding: 64px 0;
+}
+
+/* Бежевый фон для каждой второй секции — глазу есть где отдохнуть */
+.section-alt {
+    background-color: var(--card-alt);
+}
+
+/* Узкая колонка по центру, фон секции при этом на всю ширину */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Карточки ===== */
+.card {
+    background-color: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+}
+
+.card-alt {
+    background-color: var(--card-alt);
+    box-shadow: none;
+}
+
+/* Сетка карточек: столько колонок, сколько влезет, но не уже 240px */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+/* ===== 1. Главный экран ===== */
+.hero {
+    padding-bottom: 32px;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 8vw, 60px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    font-size: clamp(18px, 3vw, 21px);
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.photo-placeholder {
+    width: 260px;
+    aspect-ratio: 1;          /* всегда ровный квадрат → с border-radius ровный круг */
+    border-radius: 50%;
+    background-color: var(--card-alt);
+    border: 6px solid var(--card);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+/* ===== Кнопка ===== */
+.cta-button {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 999px;
+    transition: background-color 0.2s;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-dark);
+}
+
+/* ===== 2. Цифры ===== */
+.stats {
+    padding-top: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* всегда 3 в ряд */
+    gap: 16px;
+}
+
+.stat-card {
+    background-color: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-number {
+    font-size: clamp(24px, 6vw, 40px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+    white-space: nowrap;      /* «1–3–7» не разрывается на две строки */
+}
+
+.stat-label {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.3;
+}
+
+/* ===== 3. Обо мне ===== */
 .certificate {
-    margin: 20px 0;
+    margin: 24px 0;
+    max-width: 360px;
+    padding: 16px;
 }
 
 .certificate img {
     display: block;
     width: 100%;
-    max-width: 300px;
     height: auto;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .certificate figcaption {
     font-size: 14px;
-    color: #666666;
-    margin-top: 8px;
+    color: var(--text-muted);
+    margin-top: 10px;
 }
 
-.cta-button {
-    display: inline-block;
-    background-color: #010c9f;   /* тот же синий, что у заголовков */
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 14px 28px;
-    border-radius: 8px;
-    transition: background-color 0.2s;
+/* ===== 4. Как проходят занятия ===== */
+.lessons h3 {
+    margin-top: 32px;
 }
 
-.cta-button:hover {
-    background-color: #000870;   /* чуть темнее */
+.lesson-list .card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
+/* Бордовый кружок с номером */
+.step {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.method h3 {
+    margin-top: 0;
+}
+
+.method p {
+    margin-bottom: 0;
+}
+
+/* ===== 5. Форматы и стоимость ===== */
+.format-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.format-card h3 {
+    margin: 0;
+}
+
+.price {
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.price-value {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+}
+
+.trial-banner {
+    background-color: var(--accent);
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    margin: 0;
+}
+
+/* ===== Телефон ===== */
 @media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    /* Главный экран в столбик: фото сверху, всё по центру */
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .photo-placeholder {
+        order: -1;            /* ставим фото перед текстом */
+        width: 160px;
+        margin: 0 auto;
+        font-size: 44px;
+    }
+
     .cta-button {
         display: block;
         text-align: center;
+    }
+
+    /* Цифры: всё ещё 3 в ряд, но компактнее */
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 16px 6px;
+    }
+
+    .stat-label {
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 20px;
     }
 }
